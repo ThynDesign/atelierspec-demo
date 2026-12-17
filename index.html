@@ -1918,8 +1918,41 @@ body.client-safe-mode .internal-only {
 }
 </style>
   <style id="dynamic-page-style"></style>
+
+<style id="spec-demo-css">
+.as-demo-bar{background:linear-gradient(90deg,#231B16 0%,#3A241B 50%,#231B16 100%);border-bottom:1px solid #6E3A25;color:#F7EFE6;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:Inter,-apple-system,sans-serif;font-size:13px;flex-wrap:wrap;position:sticky;top:0;z-index:9999;}
+.as-demo-badge{background:#A24B2D;color:#FFF;font-family:monospace;font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:0.08em;}
+.as-demo-btn{background:#FFF;color:#1B1917;text-decoration:none;font-weight:700;font-size:12px;padding:5px 12px;border-radius:4px;}
+.as-demo-btn:hover{background:#F4EAE4;}
+.as-demo-alt{color:#E7B89F;text-decoration:underline;font-size:12px;font-weight:600;}
+.as-demo-wm{display:none;}
+.as-demo-modal-bg{position:fixed;inset:0;z-index:10000;background:rgba(15,14,12,0.78);display:none;align-items:center;justify-content:center;padding:20px;font-family:Inter,-apple-system,sans-serif;}
+.as-demo-modal-bg.open{display:flex;}
+.as-demo-modal{width:100%;max-width:460px;background:#FCFBF8;color:#1B1917;border-radius:10px;border-top:4px solid #A24B2D;padding:26px;box-shadow:0 24px 64px rgba(0,0,0,0.55);}
+.as-demo-modal h3{font-family:Georgia,serif;font-size:26px;line-height:1.15;margin:6px 0 10px;}
+.as-demo-modal p{font-size:13.5px;line-height:1.55;color:#554F47;margin:0 0 14px;}
+.as-demo-price{display:flex;align-items:baseline;gap:10px;background:#F4EFE6;border:1px solid #DFD7C8;border-radius:6px;padding:10px 14px;margin-bottom:16px;}
+.as-demo-price strong{font-family:Georgia,serif;font-size:30px;color:#A24B2D;}
+.as-demo-actions{display:flex;flex-direction:column;gap:8px;}
+.as-demo-actions a{display:block;text-align:center;padding:11px;border-radius:6px;font-weight:700;font-size:13.5px;text-decoration:none;}
+.as-btn-p{background:#A24B2D;color:#FFF;}
+.as-btn-s{background:#1B1917;color:#FFF;}
+.as-btn-c{background:none;border:none;color:#777067;font-size:12.5px;padding:6px;cursor:pointer;}
+@media print{
+  .as-demo-bar,.as-demo-modal-bg{display:none!important;}
+  .as-demo-wm{display:flex!important;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;pointer-events:none;}
+  .as-demo-wm span{transform:rotate(-24deg);font-family:monospace;font-size:22pt;font-weight:700;letter-spacing:0.2em;color:rgba(162,75,45,0.22);border:2px solid rgba(162,75,45,0.22);padding:10px 26px;}
+}
+</style>
 </head>
 <body>
+<div class="as-demo-bar" id="as-demo-bar">
+  <span class="as-demo-badge">INTERACTIVE DEMO</span>
+  <span>Test the full FF&amp;E Schedule, Markup Calculator &amp; Spec Book free &mdash; <strong>Early Bird Launch: $19</strong> <s style="opacity:0.65;">$29</s> (100% Offline, Lifetime, No Watermark)</span>
+  <a class="as-demo-btn" href="https://payhip.com/b/Z5urz" target="_blank" rel="noopener">Unlock Full App ($19) &rarr;</a>
+  <a class="as-demo-alt" href="https://thinhwave143.gumroad.com/l/llggvp" target="_blank" rel="noopener">or Gumroad</a>
+</div>
+
   <!-- TOP HEADER -->
   <header class="app-header">
     <div class="header-inner">
@@ -4564,6 +4597,32 @@ body.client-safe-mode .internal-only {
   loadState();
   bindEvents();
   renderAll();
+})();
+</script>
+
+<div class="as-demo-wm"><span>DEMO PREVIEW &middot; ATELIERSPEC</span></div>
+<div class="as-demo-modal-bg" id="as-demo-modal">
+  <div class="as-demo-modal">
+    <div style="font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;color:#A24B2D;">EARLY BIRD LAUNCH OFFER &middot; FIRST 25 STUDIOS</div>
+    <h3>Unlock Clean, Watermark-Free FF&amp;E Spec Books</h3>
+    <p>You are previewing the free online demo of <strong>AtelierSpec v2</strong>. Get the complete <strong>100% offline desktop studio</strong> (zero subscriptions, zero watermarks, exact Markup/Tax/Freight engine, PDF Spec Book + 8-page Guide).</p>
+    <div class="as-demo-price"><strong>$19</strong><s style="color:#8C8479;">$29</s><span style="font-size:12.5px;font-weight:600;">One-time lifetime license</span></div>
+    <div class="as-demo-actions">
+      <a class="as-btn-p" href="https://payhip.com/b/Z5urz" target="_blank" rel="noopener">Get Instant Download on Payhip ($19) &rarr;</a>
+      <a class="as-btn-s" href="https://thinhwave143.gumroad.com/l/llggvp" target="_blank" rel="noopener">Buy on Gumroad ($19)</a>
+      <button type="button" class="as-btn-c" id="as-demo-print-anyway">Print Watermarked Demo Preview Anyway</button>
+      <button type="button" class="as-btn-c" id="as-demo-close">&larr; Keep Testing Free Demo</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var origPrint = window.print.bind(window);
+  var m = document.getElementById('as-demo-modal');
+  window.print = function(){ if(m) m.classList.add('open'); else origPrint(); };
+  document.getElementById('as-demo-close').onclick = function(){ m.classList.remove('open'); };
+  document.getElementById('as-demo-print-anyway').onclick = function(){ m.classList.remove('open'); setTimeout(origPrint, 120); };
+  m.onclick = function(e){ if(e.target===m) m.classList.remove('open'); };
 })();
 </script>
 </body>
